@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{dojô de código} — Coding Dojo ao vivo, aberto e colaborativo</title>
+  <meta name="description" content="Encontros de codificação ao vivo com rotação de papéis (piloto e copiloto), desafios práticos (katas) e código aberto. Gratuito e aberto para a comunidade dev.">
+  <meta name="theme-color" content="#9E12C6">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dojo-de-codigo.github.io/">
+  <meta property="og:title" content="{dojô de código} — Coding Dojo ao vivo e colaborativo">
+  <meta property="og:description" content="Pratique programação em grupo com rotação entre piloto e copiloto, katas reais, TDD e código aberto no GitHub.">
+  <meta property="og:image" content="https://dojo-de-codigo.github.io/assets/logo.png">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="{dojô de código}">
+  <meta name="twitter:description" content="Encontros de codificação ao vivo com rotação de papéis, desafios práticos e código aberto.">
+  <meta name="twitter:image" content="https://dojo-de-codigo.github.io/assets/logo.png">
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Navbar -->
+  <header class="navbar" id="topo">
+    <div class="container navbar__inner">
+      <a href="#topo" class="brand" aria-label="Dojô de Código — Início">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="./assets/logo.png" alt="" width="36" height="36">
+        </span>
+        <span class="brand__text">
+          <span class="brand__brace">{</span>dojô de código<span class="brand__brace">}</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="nav-menu" aria-label="Navegação principal">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#proximo-encontro">Próximo encontro</a>
+        <a href="#katas">Katas &amp; Repos</a>
+        <a href="#timer">Timer ao vivo</a>
+        <a href="#participar">Participar</a>
+        <a href="https://github.com/dojo-de-codigo" class="btn btn--sm btn--outline nav__cta" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__glow hero__glow--purple" aria-hidden="true"></div>
+      <div class="hero__glow hero__glow--lime" aria-hidden="true"></div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="badge">
+            <span class="badge__dot" aria-hidden="true"></span>
+            Comunidade aberta · 100% gratuito · Código aberto
+          </div>
+
+          <h1 class="hero__title">
+            Pratique código <span class="text-lime">ao vivo</span>, em grupo e <span class="text-purple-soft">sem pressão</span>.
+          </h1>
+
+          <p class="hero__lead">
+            O <strong>Dojô de Código</strong> reúne devs para resolver desafios reais de programação (<em>katas</em>) com revezamento entre <strong>piloto</strong> e <strong>copiloto</strong>, tempo limitado e foco total em aprender juntos.
+          </p>
+
+          <div class="hero__actions">
+            <a href="#participar" class="btn btn--primary">
+              Quero participar
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </a>
+            <a href="#timer" class="btn btn--secondary">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z"/></svg>
+              Abrir Timer de Dojo
+            </a>
+            <a href="https://github.com/dojo-de-codigo" class="btn btn--ghost" target="_blank" rel="noopener noreferrer">
+              Ver organização no GitHub
+            </a>
+          </div>
+
+          <dl class="hero__stats" aria-label="Destaques do formato">
+            <div>
+              <dt>Rodadas</dt>
+              <dd>5–7 min</dd>
+            </div>
+            <div>
+              <dt>Formato</dt>
+              <dd>Randori</dd>
+            </div>
+            <div>
+              <dt>Nível</dt>
+              <dd>Todos</dd>
+            </div>
+            <div>
+              <dt>Código</dt>
+              <dd>Open Source</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Visual Card inspirada no logo e dinâmica ao vivo -->
+        <aside class="hero__visual" aria-label="Ilustração de uma sessão do Dojô de Código">
+          <div class="dojo-stage">
+            <div class="dojo-stage__topbar">
+              <div class="dojo-stage__dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="dojo-stage__title">sessao-ao-vivo · randori.sh</span>
+              <span class="dojo-stage__live">LIVE</span>
+            </div>
+
+            <div class="dojo-stage__banner">
+              <div class="dojo-stage__wordmark">{dojô de código}</div>
+              <!-- Faixa obi inspirada no avatar oficial -->
+              <svg class="obi-belt" viewBox="0 0 360 92" aria-hidden="true">
+                <g fill="#FFFFFF">
+                  <polygon points="18,14 156,34 146,56 18,36"/>
+                  <polygon points="342,14 204,34 214,56 342,36"/>
+                  <rect x="152" y="21" width="56" height="44" rx="10"/>
+                  <polygon points="164,56 108,88 134,92 178,62"/>
+                  <polygon points="196,56 252,88 226,92 182,62"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="dojo-stage__roles">
+              <div class="role-pill role-pill--pilot">
+                <span class="role-pill__tag">PILOTO</span>
+                <span class="role-pill__desc">Digita o código e os testes</span>
+              </div>
+              <div class="role-pill role-pill--copilot">
+                <span class="role-pill__tag">COPILOTO</span>
+                <span class="role-pill__desc">Orienta a estratégia em voz alta</span>
+              </div>
+              <div class="role-pill role-pill--crowd">
+                <span class="role-pill__tag">PLATEIA</span>
+                <span class="role-pill__desc">Observa, debate no sinal verde e entra na fila</span>
+              </div>
+            </div>
+
+            <div class="dojo-stage__code">
+              <code><span class="c-muted">$</span> <span class="c-lime">test</span> <span class="c-white">--watch</span> <span class="c-purple">✓ 12 passing · próxima troca em 04:32</span></code>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="section" id="como-funciona">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">A dinâmica</span>
+          <h2>Como funciona um Coding Dojo?</h2>
+          <p>
+            Inspirado no formato clássico de <a href="https://pt.wikipedia.org/wiki/Coding_Dojo" target="_blank" rel="noopener noreferrer">Coding Dojo</a>, o objetivo não é terminar o desafio mais rápido — é aprender em conjunto, trocar ideias e sair melhor do que entrou.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card step-card reveal">
+            <span class="step-card__num">01</span>
+            <h3>Escolhemos um kata</h3>
+            <p>Um problema bem definido de lógica, algoritmos ou modelagem — acessível para iniciantes e interessante para quem já tem experiência.</p>
+          </article>
+
+          <article class="card step-card reveal">
+            <span class="step-card__num">02</span>
+            <h3>Piloto &amp; Copiloto no teclado</h3>
+            <p>Duas pessoas conduzem o código enquanto a sala acompanha: o <strong>piloto</strong> digita e o <strong>copiloto</strong> ajuda a pensar os próximos passos.</p>
+          </article>
+
+          <article class="card step-card reveal">
+            <span class="step-card__num">03</span>
+            <h3>Rotação a cada 5–7 minutos</h3>
+            <p>Quando o cronômetro toca, o piloto volta para a plateia, o copiloto assume o teclado e a próxima pessoa da fila entra como copiloto.</p>
+          </article>
+
+          <article class="card step-card reveal">
+            <span class="step-card__num">04</span>
+            <h3>Código aberto &amp; retrospectiva</h3>
+            <p>Ao final, discutimos o que funcionou bem, o que podemos melhorar e publicamos todo o código e as notas aqui no GitHub.</p>
+          </article>
+        </div>
+
+        <div class="principles reveal">
+          <div class="principles__header">
+            <h3>Regras de ouro do nosso tatame</h3>
+            <p>Um ambiente seguro faz toda a diferença para quem quer experimentar e aprender.</p>
+          </div>
+          <ul class="principles__list">
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Ambiente acolhedor e sem julgamento</strong>
+                <p>Ninguém sabe tudo. Dúvidas são bem-vindas e ninguém é obrigado a assumir o teclado se preferir apenas assistir.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Passos de bebê (Baby Steps)</strong>
+                <p>Escrevemos um teste pequeno, fazemos passar da forma mais simples possível e refatoramos juntos.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Sinal vermelho, silêncio; sinal verde, conversa</strong>
+                <p>Enquanto o teste está falhando, a plateia deixa a dupla pensar. Com os testes verdes, todos opinam e sugerem melhorias.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check" aria-hidden="true">✓</span>
+              <div>
+                <strong>Todo mundo ensina e aprende</strong>
+                <p>Linguagens diferentes, níveis diferentes e visões diferentes tornam cada sessão única.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Próximo Encontro -->
+    <section class="section section--tinted" id="proximo-encontro">
+      <div class="container">
+        <div class="event-card reveal" id="next-event-card">
+          <!-- Populado dinamicamente por js/app.js com base em js/config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Katas & Repositórios -->
+    <section class="section" id="katas">
+      <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <span class="eyebrow">Repositórios da organização</span>
+            <h2>Katas &amp; Encontros no GitHub</h2>
+            <p>
+              Cada encontro ganha seu próprio repositório em <code>dojo-de-codigo</code> (como <code>dojo-001-fizzbuzz</code>) com código, instruções e histórico. Esta lista se atualiza automaticamente via API do GitHub.
+            </p>
+          </div>
+          <a href="https://github.com/dojo-de-codigo" class="btn btn--outline" target="_blank" rel="noopener noreferrer">
+            Abrir no GitHub ↗
+          </a>
+        </div>
+
+        <div class="repo-filters" id="repo-filters" aria-label="Filtrar repositórios por linguagem"></div>
+
+        <div class="repos-grid" id="repos-container" aria-live="polite">
+          <div class="repo-skeleton" aria-hidden="true"></div>
+          <div class="repo-skeleton" aria-hidden="true"></div>
+          <div class="repo-skeleton" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timer de Dojo Ao Vivo -->
+    <section class="section section--tinted" id="timer">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Ferramenta para usar ao vivo</span>
+          <h2>Timer de Dojo &amp; Rotação de Papéis</h2>
+          <p>
+            Vai conduzir ou participar de uma sessão agora? Use o cronômetro integrado para controlar as rodadas de <strong>Piloto</strong> e <strong>Copiloto</strong> com aviso sonoro e fila automática.
+          </p>
+        </div>
+
+        <div class="timer-grid reveal">
+          <!-- Painel do cronômetro -->
+          <div class="card timer-panel">
+            <div class="timer-panel__top">
+              <div class="duration-group" role="group" aria-label="Duração da rodada">
+                <button type="button" class="chip is-active" data-minutes="5">5 min</button>
+                <button type="button" class="chip" data-minutes="7">7 min</button>
+                <button type="button" class="chip" data-minutes="10">10 min</button>
+              </div>
+              <button type="button" class="icon-btn" id="timer-sound-btn" aria-pressed="true" title="Ativar ou silenciar alerta sonoro">
+                <span id="timer-sound-icon" aria-hidden="true">🔊</span>
+                <span class="sr-only">Alternar som</span>
+              </button>
+            </div>
+
+            <div class="timer-ring-wrap">
+              <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+                <circle class="timer-ring__track" cx="110" cy="110" r="96"></circle>
+                <circle class="timer-ring__progress" id="timer-progress" cx="110" cy="110" r="96"></circle>
+              </svg>
+              <div class="timer-readout">
+                <span class="timer-round" id="timer-round-label">Rodada #1</span>
+                <output class="timer-clock" id="timer-display" aria-live="off">05:00</output>
+                <span class="timer-status" id="timer-status">Pronto para começar</span>
+              </div>
+            </div>
+
+            <div class="timer-controls">
+              <button type="button" class="btn btn--primary" id="timer-toggle">Iniciar rodada</button>
+              <button type="button" class="btn btn--secondary" id="timer-rotate">Trocar dupla ↻</button>
+              <button type="button" class="btn btn--ghost" id="timer-reset">Resetar</button>
+            </div>
+          </div>
+
+          <!-- Painel de Piloto / Copiloto e fila -->
+          <div class="card queue-panel">
+            <div class="pair-cards">
+              <div class="pair-card pair-card--pilot">
+                <span class="pair-card__label">⌨️ Piloto atual</span>
+                <strong class="pair-card__name" id="current-pilot">—</strong>
+                <span class="pair-card__hint">No teclado</span>
+              </div>
+              <div class="pair-card pair-card--copilot">
+                <span class="pair-card__label">🧭 Copiloto atual</span>
+                <strong class="pair-card__name" id="current-copilot">—</strong>
+                <span class="pair-card__hint">Orientando</span>
+              </div>
+            </div>
+
+            <form class="queue-form" id="queue-form">
+              <label for="participant-input" class="sr-only">Adicionar participante na fila</label>
+              <input
+                type="text"
+                id="participant-input"
+                name="participant"
+                placeholder="Nome de quem vai participar..."
+                maxlength="32"
+                autocomplete="off"
+                required
+              >
+              <button type="submit" class="btn btn--secondary btn--sm">Adicionar</button>
+            </form>
+
+            <div class="queue-header">
+              <h3>Fila de rotação (<span id="queue-count">0</span>)</h3>
+              <button type="button" class="link-btn" id="queue-shuffle">Embaralhar</button>
+            </div>
+
+            <ol class="queue-list" id="queue-list" aria-label="Participantes na fila de rotação"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como Participar & Roadmap -->
+    <section class="section" id="participar">
+      <div class="container">
+        <div class="participate-grid">
+          <div class="reveal">
+            <span class="eyebrow">Comece agora</span>
+            <h2>Como participar do Dojô</h2>
+            <p class="participate-lead">
+              Não importa se você começou a programar ontem ou já trabalha há anos com código — há espaço para aprender e contribuir.
+            </p>
+
+            <ol class="checklist">
+              <li>
+                <span class="checklist__num">1</span>
+                <div>
+                  <strong>Siga a organização no GitHub</strong>
+                  <p>Todos os repositórios de katas, templates e anúncios ficam centralizados em <a href="https://github.com/dojo-de-codigo" target="_blank" rel="noopener noreferrer">@dojo-de-codigo</a>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="checklist__num">2</span>
+                <div>
+                  <strong>Explore um repositório e rode localmente</strong>
+                  <p>Leia o README do desafio, clone o código e experimente propor novas abordagens ou testes.</p>
+                </div>
+              </li>
+              <li>
+                <span class="checklist__num">3</span>
+                <div>
+                  <strong>Participe do próximo encontro ao vivo</strong>
+                  <p>Entre no horário combinado — você pode ir para o teclado na rotação ou acompanhar e debater com a turma.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="channel-links" id="channel-links">
+              <!-- Populado dinamicamente por js/app.js -->
+            </div>
+          </div>
+
+          <aside class="card roadmap-card reveal">
+            <span class="eyebrow">Visão &amp; próximos passos</span>
+            <h3>O que vem por aí</h3>
+            <ul class="roadmap-list">
+              <li>
+                <span class="roadmap-dot roadmap-dot--done" aria-hidden="true"></span>
+                <div>
+                  <strong>Portal oficial no GitHub Pages</strong>
+                  <p>Site central com documentação, listagem de katas e timer ao vivo.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-dot roadmap-dot--next" aria-hidden="true"></span>
+                <div>
+                  <strong>Retomada dos encontros online</strong>
+                  <p>Sessões periódicas abertas com gravações publicadas no YouTube.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Templates prontos de Coding Dojo</strong>
+                  <p>Base em várias linguagens para qualquer pessoa organizar seu próprio dojô.</p>
+                </div>
+              </li>
+              <li>
+                <span class="roadmap-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Rodadas temáticas, ranking e encontros presenciais</strong>
+                  <p>Certificados de participação, mentorias e edições especiais da comunidade.</p>
+                </div>
+              </li>
+            </ul>
+
+            <blockquote class="dojo-quote">
+              “A melhor maneira de aprender é ensinando. A segunda melhor é praticando em grupo.”
+            </blockquote>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#topo" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <img src="./assets/logo.png" alt="" width="30" height="30">
+          </span>
+          <span class="brand__text">
+            <span class="brand__brace">{</span>dojô de código<span class="brand__brace">}</span>
+          </span>
+        </a>
+        <p>Feito com ❤️ por e para a comunidade. Bora codar juntos!</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#katas">Katas</a>
+        <a href="#timer">Timer</a>
+        <a href="https://github.com/dojo-de-codigo" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/dojo-de-codigo/dojo-de-codigo.github.io" target="_blank" rel="noopener noreferrer">Código do site</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

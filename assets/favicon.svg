@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Dojô de Código">
+  <rect width="128" height="128" rx="28" fill="#9E12C6"/>
+  <text x="64" y="60" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-weight="800" font-size="38" fill="#C1FF72">{dc}</text>
+  <!-- Faixa (obi) estilizada -->
+  <g fill="#FFFFFF">
+    <polygon points="18,76 58,83 54,93 18,86"/>
+    <polygon points="110,76 70,83 74,93 110,86"/>
+    <rect x="55" y="79" width="18" height="16" rx="4"/>
+    <polygon points="58,92 40,111 49,116 64,96"/>
+    <polygon points="70,92 88,111 79,116 64,96"/>
+  </g>
+</svg>
