@@ -27,7 +27,7 @@ window.DOJO_CONFIG = {
   links: {
     github: "https://github.com/dojo-de-codigo",
     youtube: "",
-    form: "", // Cole aqui o link do Google Forms de participação
+    form: "https://docs.google.com/forms/d/e/1FAIpQLSdqgbpG34hdU0JmzkufgAgJi7sGYoXqKi2VzHzV-5Q7ZbJpgQ/viewform",
     community: "", // Ex.: link de convite do Discord ou grupo
   },
 
