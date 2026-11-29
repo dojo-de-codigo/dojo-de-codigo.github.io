@@ -321,8 +321,9 @@
     // 1. Configura botão "Assinar no Google Calendar" e iframe oficial quando há calendarId
     if (subscribeSlot) {
       if (calendarId) {
+        const cid = typeof btoa === "function" ? btoa(calendarId) : calendarId;
         const subscribeUrl = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(
-          calendarId
+          cid
         )}`;
         const buttons = [
           el("a", {
@@ -359,6 +360,7 @@
       const embedParams = new URLSearchParams({
         src: calendarId,
         ctz: gcal.timezone || TIMEZONE,
+        color: "#9E12C6",
         showTitle: "0",
         showPrint: "0",
         showCalendars: "0",

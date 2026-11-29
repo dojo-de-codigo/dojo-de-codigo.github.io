@@ -16,7 +16,8 @@ window.DOJO_CONFIG = {
   timezone: "America/Sao_Paulo",
 
   googleCalendar: {
-    calendarId: "", // Ex.: "dojodecodigo@gmail.com" ou "...@group.calendar.google.com"
+    calendarId:
+      "abba92b627888803af41bec5652559cef1adc479e9cf94b6386520ad3164ffe6@group.calendar.google.com",
     apiKey: "", // Opcional: chave pública restrita ao domínio dojo-de-codigo.github.io
     timezone: "America/Sao_Paulo",
     embedMode: "MONTH", // "MONTH" | "AGENDA" | "WEEK"
