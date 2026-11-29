@@ -4,6 +4,11 @@
  */
 export const SITE_CONFIG = Object.freeze({
   organization: "dojo-de-codigo",
+  organizer: {
+    name: "Gabriel Gomes",
+    github: "https://github.com/gfgomes",
+    handle: "@gfgomes",
+  },
   timezone: "America/Sao_Paulo",
   ignoredRepositories: [".github", "dojo-de-codigo.github.io", "dojo-template"],
 
