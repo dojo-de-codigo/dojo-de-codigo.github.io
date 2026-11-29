@@ -1,19 +1,11 @@
 /**
  * Configuração central do Dojô de Código.
- *
- * INTEGRAÇÃO COM GOOGLE AGENDA (recomendado — zero manutenção no código!):
- * 1. Abra a conta Gmail do Dojô no Google Calendar > Configurações da agenda >
- *    "Autorizações de acesso para eventos" > marque "Disponibilizar ao público".
- * 2. Em "Integrar agenda", copie o "ID da agenda" (normalmente o próprio e-mail do Gmail
- *    ou um ID no formato `...@group.calendar.google.com`) e cole em `googleCalendar.calendarId`.
- *    -> Só com isso o site já exibe a agenda oficial ao vivo + botão "Assinar no Google Calendar"!
- * 3. (Opcional) Se quiser também preencher automaticamente o card "Próximo Encontro" e o
- *    calendário nativo roxo/limão direto da Google Calendar API, informe `googleCalendar.apiKey`
- *    (chave de API gratuita do Google Cloud restrita ao domínio `dojo-de-codigo.github.io`).
+ * Único arquivo que precisa ser editado para alterar links, agenda ou padrões do site.
  */
-window.DOJO_CONFIG = {
+export const SITE_CONFIG = Object.freeze({
   organization: "dojo-de-codigo",
   timezone: "America/Sao_Paulo",
+  ignoredRepositories: [".github", "dojo-de-codigo.github.io", "dojo-template"],
 
   googleCalendar: {
     calendarId:
@@ -21,18 +13,19 @@ window.DOJO_CONFIG = {
     apiKey: "", // Opcional: chave pública restrita ao domínio dojo-de-codigo.github.io
     timezone: "America/Sao_Paulo",
     embedMode: "MONTH", // "MONTH" | "AGENDA" | "WEEK"
+    accentColor: "#9E12C6",
   },
 
-  // Links oficiais da comunidade (deixe vazio "" para exibir estado "Em breve")
   links: {
     github: "https://github.com/dojo-de-codigo",
+    template: "https://github.com/dojo-de-codigo/dojo-template",
     youtube: "",
     form: "https://docs.google.com/forms/d/e/1FAIpQLSdqgbpG34hdU0JmzkufgAgJi7sGYoXqKi2VzHzV-5Q7ZbJpgQ/viewform",
-    community: "", // Ex.: link de convite do Discord ou grupo
+    community: "",
   },
 
-  // Eventos fallback (usados apenas se `googleCalendar.calendarId` ainda estiver vazio)
-  events: [
+  // Eventos fallback (usados somente se googleCalendar.calendarId estiver vazio)
+  fallbackEvents: [
     {
       id: "dojo-001",
       edition: "Dojô #001 · Retomada",
@@ -46,14 +39,14 @@ window.DOJO_CONFIG = {
       format: "Randori (Piloto & Copiloto · rodadas de 5 min)",
       language: "Linguagem votada na hora pela turma",
       description:
-        "Estamos organizando a retomada oficial dos encontros ao vivo! Assim que conectarmos a agenda do Google Calendar da comunidade, todas as datas aparecerão automaticamente aqui.",
+        "Estamos organizando a retomada oficial dos encontros ao vivo! Acompanhe a agenda do Google Calendar e o GitHub da comunidade.",
       registrationUrl: "",
       registrationLabel: "Inscrever-se no encontro",
       streamUrl: "",
     },
   ],
 
-  // Katas sugeridos para exibição enquanto a org ainda não possui repositórios `dojo-*`
+  // Katas sugeridos enquanto não houver repositórios de desafios na organização
   starterKatas: [
     {
       code: "dojo-001",
@@ -89,11 +82,12 @@ window.DOJO_CONFIG = {
     },
   ],
 
-  // Configuração padrão da página dedicada /timer/
   timerDefaults: {
     roundMinutes: 5,
     roundSeconds: 0,
     warningSeconds: 30,
+    minSeconds: 5,
+    maxSeconds: 120 * 60,
     defaultParticipants: ["Ana", "Bruno", "Carla", "Diego"],
   },
-};
+});

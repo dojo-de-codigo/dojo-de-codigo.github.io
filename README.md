@@ -1,40 +1,73 @@
 # 🥋 `{dojô de código}` — Site Oficial
 
-Repositório do site oficial do **Dojô de Código**, publicado via GitHub Pages em:
+Repositório do site oficial do **Dojô de Código**, publicado via GitHub Pages (zero etapa de build, 100% ES Modules + CSS modular):
 
 👉 **Site principal:** https://dojo-de-codigo.github.io/  
 📖 **Wiki & Guia completo:** https://dojo-de-codigo.github.io/wiki/  
 ⏱️ **Timer em tela cheia:** https://dojo-de-codigo.github.io/timer/  
 📦 **Template de repositórios:** https://github.com/dojo-de-codigo/dojo-template
 
-## ✨ Recursos do site
-- Apresentação do formato de Coding Dojo (piloto, copiloto, rodadas e regras de ouro)
-- **Agenda & Calendário interativo** com integração ao **Google Calendar** (`+ Google Calendar`, download `.ics`, assinatura da agenda pública e embed opcional)
-- Listagem **automática** dos repositórios de katas criados na organização `dojo-de-codigo` via API pública do GitHub
-- **Timer de Dojo ao vivo** com edição livre de tempo (`min`/`seg`), presets rápidos (`5`, `7`, `10 min`), controles `Start` / `Pause` / `Stop`, alerta sonoro e fila automática de rotação entre Piloto e Copiloto
-- Zero etapa de build (HTML, CSS e JS puros) — fácil de manter e contribuir
+---
 
-## 📅 Como conectar ao Google Agenda (zero edição de código por evento!)
-Edite apenas o arquivo [`js/config.js`](./js/config.js):
+## 🏗️ Arquitetura (Clean Architecture & CSS Modular)
 
-1. **Modo rápido (30 segundos — sem API key):**
-   - No Google Agenda da conta do Dojô, abra **Configurações e compartilhamento** da agenda e marque **Disponibilizar ao público**.
-   - Copie o **ID da agenda** (normalmente o e-mail da conta Gmail ou `...@group.calendar.google.com`) e cole em `googleCalendar.calendarId`.
-   - Pronto! Todos os eventos criados lá aparecem automaticamente no site junto com o botão **+ Assinar no Google Calendar**.
-2. **Modo visual nativo automático (opcional):**
-   - Se quiser que o card de **Próximo Encontro** e o calendário roxo/limão também sejam preenchidos automaticamente direto do Google Agenda, adicione uma chave em `googleCalendar.apiKey` (Google Cloud Console > Calendar API, restrita ao domínio `https://dojo-de-codigo.github.io/*`).
-3. **Formulário e redes (`links`)**:
-   - Cole o link do Google Forms em `links.form` e o canal do YouTube em `links.youtube`.
+O projeto segue separação explícita de responsabilidades para facilitar manutenção e contribuições da comunidade:
 
-## 💻 Rodando localmente
-Como o site é estático, basta abrir `index.html` ou subir um servidor local simples:
+```text
+.
+├── index.html                  # Página principal (Home)
+├── timer/index.html            # Página dedicada do Timer em tela cheia
+├── wiki/index.html             # Documentação estilo Wiki
+├── assets/                     # Logo oficial e favicon SVG
+├── styles/                     # CSS dividido por camada
+│   ├── tokens.css              # Paleta oficial (#9E12C6, #C1FF72), tipografia e espaçamentos
+│   ├── base.css                # Reset, acessibilidade, utilitários e reveal
+│   ├── components.css          # Botões, navbar, cards, chips e rodapé
+│   ├── pages/                  # Estilos exclusivos de cada página (home, timer, wiki)
+│   ├── responsive.css          # Media queries e prefers-reduced-motion
+│   └── main.css                # Ponto de entrada (@import ordenado)
+├── src/                        # JavaScript em ES Modules
+│   ├── config/
+│   │   └── site.config.js      # Configuração central (links, agenda, defaults)
+│   ├── domain/                 # Regras de negócio puras (zero DOM, 100% testáveis)
+│   │   ├── timerEngine.js      # Lógica de tempo, formatação MM:SS, fases e anel SVG
+│   │   ├── rotationQueue.js    # Fila imutável de Piloto, Copiloto e Plateia
+│   │   ├── calendarEvent.js    # URLs Google Calendar, geração de .ics e seleção de eventos
+│   │   └── repoCatalog.js      # Filtro de repositórios de desafios e linguagens
+│   ├── services/               # Adaptadores de I/O externo (GitHub API, Calendar API, Storage, Web Audio)
+│   ├── ui/                     # Utilitários seguros de DOM e controladores de seção
+│   └── pages/                  # Composition Roots (homePage.js, timerPage.js, wikiPage.js)
+└── tests/                      # Testes unitários nativos com Node.js (zero dependências)
+```
+
+### Regra de dependência
+- `src/domain/` **não importa** DOM, `window`, `fetch` ou `localStorage` — apenas JavaScript puro.
+- `src/services/` encapsula chamadas externas e APIs do navegador.
+- `src/ui/` renderiza interface de forma segura (sem `innerHTML`).
+- `src/pages/` conecta configuração + serviços + domínio na página correspondente.
+
+---
+
+## 🛠️ Manutenção rápida
+
+Para alterar **links oficiais** (YouTube, Formulário, Comunidade), **Google Calendar** ou padrões do **Timer**, edite apenas:
+
+👉 [`src/config/site.config.js`](./src/config/site.config.js)
+
+---
+
+## 🧪 Rodar testes e servidor local
+
+Não é necessário rodar `npm install` (o projeto tem zero dependências externas):
 
 ```bash
-# Python
-python -m http.server 8080
+# Executar testes unitários da camada de domínio (Node 18+)
+npm test
 
-# ou Node.js
+# Subir servidor local (ES Modules exigem HTTP)
+python -m http.server 8080
+# ou
 npx serve .
 ```
 
-Depois acesse `http://localhost:8080`.
+Depois acesse `http://localhost:8080`, `http://localhost:8080/timer/` e `http://localhost:8080/wiki/`.

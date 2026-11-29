@@ -1,0 +1,43 @@
+/* ==========================================================================
+   {dojô de código} — Design System & Styles
+   Paleta oficial extraída do logo:
+   - Roxo principal:  #9E12C6
+   - Verde-limão:     #C1FF72
+   - Branco (faixa):  #FFFFFF
+   ========================================================================== */
+
+:root {
+  --brand-purple: #9e12c6;
+  --brand-purple-bright: #bd3ee3;
+  --brand-purple-soft: #d79ce7;
+  --brand-lime: #c1ff72;
+  --brand-lime-hover: #d1ff94;
+  --brand-warn: #ffb84d;
+  --brand-danger: #ff6b81;
+
+  --bg-base: #0a0612;
+  --bg-tinted: #10091c;
+  --surface: #150e24;
+  --surface-elevated: #1c1330;
+  --border: rgba(215, 156, 231, 0.16);
+  --border-strong: rgba(215, 156, 231, 0.34);
+
+  --text-primary: #f7f4fc;
+  --text-secondary: #c5bad6;
+  --text-muted: #9386ab;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-card: 0 18px 45px rgba(4, 2, 10, 0.45);
+  --container-max: 1140px;
+}
+
+*,
+*::before,
+*::after {
+

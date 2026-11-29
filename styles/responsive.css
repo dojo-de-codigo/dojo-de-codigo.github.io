@@ -1,0 +1,108 @@
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero__grid,
+  .event-card,
+  .agenda-board,
+  .timer-stage,
+  .timer-grid,
+  .wiki-layout,
+  .participate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wiki-sidebar {
+    position: static;
+  }
+
+  .wiki-quick-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timer-topbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .timer-topbar__center {
+    width: 100%;
+  }
+
+  .timer-back-link {
+    display: none;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .repos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 780px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 74px 0 auto 0;
+    background: rgba(10, 6, 18, 0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-strong);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1.25rem 1.5rem 1.75rem;
+    gap: 1rem;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.22s ease;
+  }
+
+  .nav.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__cta {
+    align-self: flex-start;
+  }
+
+  .badge {
+    font-size: 0.72rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .hero__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pair-cards,
+  .wiki-grid-2,
+  .principles__list,
+  .steps-grid,
+  .repos-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .repo-skeleton {
+    animation: none;
+  }
+}
+

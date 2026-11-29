@@ -1,0 +1,10 @@
+{
+  "name": "dojo-de-codigo-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site oficial, Wiki e Timer em tela cheia do Dojô de Código (HTML/CSS/ES Modules sem etapa de build).",
+  "scripts": {
+    "test": "node --test tests"
+  }
+}
