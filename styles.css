@@ -1270,7 +1270,273 @@ h4 {
   }
 }
 
-/* ---------- Dojo Timer ---------- */
+/* ---------- Dojo Timer (Home Promo + Dedicated Fullscreen Page) ---------- */
+.timer-promo-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(
+    130deg,
+    rgba(158, 18, 198, 0.22) 0%,
+    rgba(21, 14, 36, 0.98) 65%
+  );
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.6rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-card);
+}
+
+.timer-promo-card__content h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  margin-bottom: 0.75rem;
+}
+
+.timer-promo-card__content p {
+  color: var(--text-secondary);
+  margin: 0 0 1.15rem;
+}
+
+.timer-promo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.timer-promo-preview {
+  background: var(--bg-base);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.timer-promo-preview__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.timer-promo-preview__clock {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 800;
+  color: var(--brand-lime);
+  line-height: 1;
+  text-shadow: 0 0 28px rgba(193, 255, 114, 0.25);
+}
+
+.timer-promo-preview__roles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.timer-promo-preview__btns {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.timer-promo-preview__btns span {
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+
+/* Dedicated Timer Page (/timer/) */
+.timer-body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.timer-topbar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem clamp(1rem, 3vw, 2rem);
+  background: rgba(10, 6, 18, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.timer-topbar__left,
+.timer-topbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timer-topbar__center {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.kata-title-input {
+  width: min(460px, 100%);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.kata-title-input:hover,
+.kata-title-input:focus {
+  border-color: var(--brand-lime);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.timer-stage {
+  flex: 1;
+  width: min(1360px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.4rem;
+  align-items: stretch;
+}
+
+.timer-stage__clock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  gap: 1.4rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.timer-stage__config {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.timer-stage .timer-custom--inline {
+  width: auto;
+  padding: 0.4rem 0.65rem;
+}
+
+.timer-stage .timer-ring-wrap--xl {
+  width: clamp(290px, 32vw, 370px);
+  height: clamp(290px, 32vw, 370px);
+}
+
+.timer-stage .timer-clock--xl {
+  font-size: clamp(3.8rem, 6vw, 5.2rem);
+}
+
+.timer-controls--lg {
+  gap: 0.8rem;
+}
+
+.timer-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 1.2rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.timer-shortcuts kbd {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brand-lime);
+  background: rgba(158, 18, 198, 0.24);
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 0.1rem 0.4rem;
+  margin-right: 0.25rem;
+}
+
+.timer-stage__queue {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.pair-cards--stage {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pair-card__name--xl {
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+}
+
+.next-up-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.88rem;
+}
+
+.next-up-bar__label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.queue-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.link-btn--muted {
+  color: var(--text-muted);
+}
+
+.link-btn--muted:hover {
+  color: var(--brand-danger);
+}
+
+.queue-list--tall {
+  flex: 1;
+  max-height: none;
+  min-height: 180px;
+}
+
 .timer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1845,9 +2111,24 @@ h4 {
   .hero__grid,
   .event-card,
   .agenda-board,
+  .timer-promo-card,
+  .timer-stage,
   .timer-grid,
   .participate-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timer-topbar {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .timer-topbar__center {
+    width: 100%;
+  }
+
+  .timer-back-link {
+    display: none;
   }
 
   .steps-grid {

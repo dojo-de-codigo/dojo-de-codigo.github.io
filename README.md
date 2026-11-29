@@ -2,7 +2,8 @@
 
 Repositório do site oficial do **Dojô de Código**, publicado via GitHub Pages em:
 
-👉 **https://dojo-de-codigo.github.io/**
+👉 **Site principal:** https://dojo-de-codigo.github.io/  
+⏱️ **Timer em tela cheia:** https://dojo-de-codigo.github.io/timer/
 
 ## ✨ Recursos do site
 - Apresentação do formato de Coding Dojo (piloto, copiloto, rodadas e regras de ouro)

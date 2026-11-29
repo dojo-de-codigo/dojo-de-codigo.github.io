@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timer ao vivo · {dojô de código}</title>
+  <meta name="description" content="Cronômetro de Coding Dojo em tela cheia com tempo editável, Start/Pause/Stop, alerta sonoro e rotação automática entre Piloto e Copiloto.">
+  <meta name="theme-color" content="#9E12C6">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="timer-body">
+  <header class="timer-topbar">
+    <div class="timer-topbar__left">
+      <a href="../" class="brand" aria-label="Voltar ao site do Dojô de Código">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo.png" alt="" width="34" height="34">
+        </span>
+        <span class="brand__text">
+          <span class="brand__brace">{</span>dojô de código<span class="brand__brace">}</span>
+        </span>
+      </a>
+      <a href="../" class="btn btn--ghost btn--sm timer-back-link">← Site principal</a>
+    </div>
+
+    <div class="timer-topbar__center">
+      <label class="sr-only" for="kata-title-input">Nome do kata ou sessão atual</label>
+      <input
+        type="text"
+        id="kata-title-input"
+        class="kata-title-input"
+        value="Sessão de Coding Dojo"
+        placeholder="Nome do kata (ex.: Dojo #001 · FizzBuzz)"
+        maxlength="60"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="timer-topbar__right">
+      <button type="button" class="icon-btn" id="timer-sound-btn" aria-pressed="true" title="Ativar ou silenciar som (M)">
+        <span id="timer-sound-icon" aria-hidden="true">🔊</span>
+        <span class="sr-only">Alternar som</span>
+      </button>
+      <button type="button" class="btn btn--outline btn--sm" id="timer-fullscreen-btn" title="Alternar tela cheia (F)">
+        ⛶ Tela cheia
+      </button>
+    </div>
+  </header>
+
+  <main class="timer-stage">
+    <!-- Coluna principal: relógio grande para projeção / 2º monitor -->
+    <section class="card timer-stage__clock" aria-label="Cronômetro da rodada">
+      <div class="timer-stage__config">
+        <div class="duration-group" role="group" aria-label="Duração rápida da rodada">
+          <button type="button" class="chip is-active" data-minutes="5">5 min</button>
+          <button type="button" class="chip" data-minutes="7">7 min</button>
+          <button type="button" class="chip" data-minutes="10">10 min</button>
+        </div>
+
+        <form class="timer-custom timer-custom--inline" id="timer-custom-form" aria-label="Definir tempo personalizado">
+          <span class="timer-custom__label">Editar tempo:</span>
+          <div class="timer-custom__inputs">
+            <label class="sr-only" for="timer-custom-min">Minutos</label>
+            <input type="number" id="timer-custom-min" min="0" max="120" value="5" inputmode="numeric" aria-label="Minutos">
+            <span class="timer-custom__sep" aria-hidden="true">m</span>
+            <label class="sr-only" for="timer-custom-sec">Segundos</label>
+            <input type="number" id="timer-custom-sec" min="0" max="59" value="0" inputmode="numeric" aria-label="Segundos">
+            <span class="timer-custom__sep" aria-hidden="true">s</span>
+          </div>
+          <button type="submit" class="chip timer-custom__apply">Aplicar</button>
+        </form>
+      </div>
+
+      <div class="timer-ring-wrap timer-ring-wrap--xl">
+        <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="timer-ring__track" cx="110" cy="110" r="96"></circle>
+          <circle class="timer-ring__progress" id="timer-progress" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="timer-readout">
+          <span class="timer-round" id="timer-round-label">Rodada #1</span>
+          <output class="timer-clock timer-clock--xl" id="timer-display" aria-live="off">05:00</output>
+          <span class="timer-status" id="timer-status">Pronto para começar</span>
+        </div>
+      </div>
+
+      <div class="timer-controls timer-controls--lg">
+        <button type="button" class="btn btn--primary" id="timer-start">▶ Start</button>
+        <button type="button" class="btn btn--secondary" id="timer-pause" disabled>⏸ Pause</button>
+        <button type="button" class="btn btn--outline" id="timer-stop">⏹ Stop</button>
+        <button type="button" class="btn btn--ghost" id="timer-rotate">↻ Trocar dupla</button>
+      </div>
+
+      <div class="timer-shortcuts" aria-label="Atalhos de teclado">
+        <span><kbd>Espaço</kbd> Start/Pause</span>
+        <span><kbd>S</kbd> Stop</span>
+        <span><kbd>N</kbd> Trocar dupla</span>
+        <span><kbd>F</kbd> Tela cheia</span>
+        <span><kbd>M</kbd> Som</span>
+      </div>
+    </section>
+
+    <!-- Coluna lateral: Piloto, Copiloto, Próximo e Fila -->
+    <aside class="card timer-stage__queue" aria-label="Papéis e fila de rotação">
+      <div class="pair-cards pair-cards--stage">
+        <div class="pair-card pair-card--pilot">
+          <span class="pair-card__label">⌨️ Piloto atual</span>
+          <strong class="pair-card__name pair-card__name--xl" id="current-pilot">—</strong>
+          <span class="pair-card__hint">No teclado</span>
+        </div>
+        <div class="pair-card pair-card--copilot">
+          <span class="pair-card__label">🧭 Copiloto atual</span>
+          <strong class="pair-card__name pair-card__name--xl" id="current-copilot">—</strong>
+          <span class="pair-card__hint">Orientando</span>
+        </div>
+      </div>
+
+      <div class="next-up-bar" id="next-up-bar">
+        <span class="next-up-bar__label">Próximo da fila:</span>
+        <strong id="next-participant">—</strong>
+      </div>
+
+      <form class="queue-form" id="queue-form">
+        <label for="participant-input" class="sr-only">Adicionar participante na fila</label>
+        <input
+          type="text"
+          id="participant-input"
+          name="participant"
+          placeholder="Adicionar participante..."
+          maxlength="32"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn--secondary btn--sm">Adicionar</button>
+      </form>
+
+      <div class="queue-header">
+        <h2>Fila de rotação (<span id="queue-count">0</span>)</h2>
+        <div class="queue-header__actions">
+          <button type="button" class="link-btn" id="queue-shuffle">Embaralhar</button>
+          <button type="button" class="link-btn link-btn--muted" id="queue-clear">Limpar</button>
+        </div>
+      </div>
+
+      <ol class="queue-list queue-list--tall" id="queue-list" aria-label="Participantes na fila de rotação"></ol>
+    </aside>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/timer.js"></script>
+</body>
+</html>
