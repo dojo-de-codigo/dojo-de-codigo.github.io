@@ -51,34 +51,34 @@ export const SITE_CONFIG = Object.freeze({
     {
       code: "dojo-001",
       title: "FizzBuzz",
-      level: "Iniciante",
-      tags: ["Lógica", "TDD", "Baby Steps"],
+      level: "Aquecimento",
+      tags: ["Lógica", "TDD", "Passos simples"],
       summary:
-        "Clássico de aquecimento para praticar ciclos curtos de teste, código mínimo e refatoração em grupo.",
+        "Clássico de aquecimento para praticar testes pequenos e lógica básica sem pressão.",
     },
     {
       code: "dojo-002",
       title: "Detector de Palíndromos",
-      level: "Iniciante",
-      tags: ["Strings", "Unicode", "Testes"],
+      level: "Aquecimento",
+      tags: ["Strings", "Testes"],
       summary:
-        "Verifique palavras e frases desconsiderando espaços, acentuação e pontuação — ótimo para casos de borda.",
+        "Descubra se palavras e frases são iguais lidas de trás pra frente, como 'ovo' e 'arara'.",
     },
     {
       code: "dojo-003",
-      title: "Conversor de Números Romanos",
-      level: "Intermediário",
-      tags: ["Algoritmos", "Refatoração"],
+      title: "Jokenpô (Pedra, Papel e Tesoura)",
+      level: "Fácil",
+      tags: ["Condicionais", "Código limpo"],
       summary:
-        "Converta inteiros para algarismos romanos e vice-versa explorando tabelas de mapeamento e código limpo.",
+        "Decida quem vence cada jogada de um jeito simples, claro e divertido de testar em grupo.",
     },
     {
       code: "dojo-004",
-      title: "Jokenpô & Extensões",
-      level: "Iniciante",
-      tags: ["Modelagem", "Regras de Negócio"],
+      title: "Validador de Senha Simples",
+      level: "Fácil",
+      tags: ["Regras", "Dia a dia"],
       summary:
-        "Modele regras de vitória de forma extensível sem uma cascata interminável de ifs.",
+        "Confira regras básicas de senha como tamanho mínimo, letra maiúscula e número.",
     },
   ],
 
