@@ -12,16 +12,17 @@ Repositório do site oficial do **Dojô de Código**, publicado via GitHub Pages
 - **Timer de Dojo ao vivo** com edição livre de tempo (`min`/`seg`), presets rápidos (`5`, `7`, `10 min`), controles `Start` / `Pause` / `Stop`, alerta sonoro e fila automática de rotação entre Piloto e Copiloto
 - Zero etapa de build (HTML, CSS e JS puros) — fácil de manter e contribuir
 
-## 📅 Como gerenciar eventos e conectar o Google Calendar
+## 📅 Como conectar ao Google Agenda (zero edição de código por evento!)
 Edite apenas o arquivo [`js/config.js`](./js/config.js):
 
-1. **Cadastrar ou agendar um encontro (`events`)**:
-   - Preencha `start` no formato ISO com fuso horário (ex.: `"2026-12-10T19:30:00-03:00"`), `status: "confirmed"` e `durationMinutes`.
-   - O dia aparecerá automaticamente destacado no calendário da página com botões **+ Google Calendar** e **Baixar .ics**.
-2. **Conectar a agenda pública oficial no Google Calendar (`googleCalendar.calendarId`)**:
-   - No Google Calendar, crie uma agenda chamada **Dojô de Código** e marque **Tornar disponível ao público**.
-   - Em *Configurações > Integrar agenda*, copie o **ID da agenda** (`...@group.calendar.google.com`) e cole em `googleCalendar.calendarId`.
-   - Isso libera automaticamente o botão **Assinar no Google Calendar** e a aba de visualização oficial do Google Calendar no site.
+1. **Modo rápido (30 segundos — sem API key):**
+   - No Google Agenda da conta do Dojô, abra **Configurações e compartilhamento** da agenda e marque **Disponibilizar ao público**.
+   - Copie o **ID da agenda** (normalmente o e-mail da conta Gmail ou `...@group.calendar.google.com`) e cole em `googleCalendar.calendarId`.
+   - Pronto! Todos os eventos criados lá aparecem automaticamente no site junto com o botão **+ Assinar no Google Calendar**.
+2. **Modo visual nativo automático (opcional):**
+   - Se quiser que o card de **Próximo Encontro** e o calendário roxo/limão também sejam preenchidos automaticamente direto do Google Agenda, adicione uma chave em `googleCalendar.apiKey` (Google Cloud Console > Calendar API, restrita ao domínio `https://dojo-de-codigo.github.io/*`).
+3. **Formulário e redes (`links`)**:
+   - Cole o link do Google Forms em `links.form` e o canal do YouTube em `links.youtube`.
 
 ## 💻 Rodando localmente
 Como o site é estático, basta abrir `index.html` ou subir um servidor local simples:

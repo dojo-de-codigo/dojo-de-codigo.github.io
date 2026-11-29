@@ -236,8 +236,64 @@
 
   /* ------------------------------------------------------------------
      Agenda, Próximo Encontro & Integração Google Calendar
+     Modos suportados automaticamente:
+     1) calendarId + apiKey -> busca eventos em tempo real da Google Calendar API
+        e preenche o card Próximo Encontro + calendário nativo + lista + aba Embed.
+     2) apenas calendarId   -> exibe diretamente o Google Calendar oficial embutido
+        + botão "+ Assinar no Google Calendar" (zero duplicação manual!).
+     3) sem calendarId      -> exibe eventos fallback de js/config.js.
   ------------------------------------------------------------------ */
-  function initAgenda() {
+  async function fetchGoogleCalendarEvents(calendarId, apiKey) {
+    const timeMin = new Date(Date.now() - 2 * 3600 * 1000).toISOString();
+    const params = new URLSearchParams({
+      key: apiKey,
+      singleEvents: "true",
+      orderBy: "startTime",
+      timeMin,
+      maxResults: "25",
+    });
+    const url = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(
+      calendarId
+    )}/events?${params.toString()}`;
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Google Calendar API HTTP ${res.status}`);
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+
+    return items
+      .filter((item) => item.status !== "cancelled" && item.start)
+      .map((item, idx) => {
+        const startIso = item.start.dateTime || `${item.start.date}T19:00:00-03:00`;
+        const endIso = item.end && (item.end.dateTime || item.end.date);
+        let durationMinutes = 90;
+        if (item.start.dateTime && item.end && item.end.dateTime) {
+          const diff = Math.round(
+            (new Date(item.end.dateTime) - new Date(item.start.dateTime)) / 60000
+          );
+          if (diff > 0) durationMinutes = diff;
+        }
+        return {
+          id: item.id || `gcal-${idx + 1}`,
+          edition: "Google Agenda · Confirmado",
+          title: item.summary || "Encontro do Dojô de Código",
+          status: "confirmed",
+          start: startIso,
+          durationMinutes,
+          location: item.location || "Online",
+          format: "Randori (Piloto & Copiloto)",
+          language: "Aberto para todas as linguagens",
+          description: (item.description || "").replace(/<[^>]+>/g, "").trim() ||
+            "Encontro ao vivo do Dojô de Código. Adicione à sua agenda para receber lembretes!",
+          registrationUrl: (config.links && config.links.form) || "",
+          registrationLabel: "Inscrever-se pelo formulário",
+          streamUrl: (config.links && config.links.youtube) || "",
+          htmlLink: item.htmlLink || "",
+        };
+      });
+  }
+
+  async function initAgenda() {
     const nextEventContainer = document.getElementById("next-event-card");
     const subscribeSlot = document.getElementById("calendar-subscribe-slot");
     const tabsEl = document.getElementById("agenda-tabs");
@@ -257,25 +313,38 @@
 
     if (!nextEventContainer || !calGrid || !listEl) return;
 
-    const events = Array.isArray(config.events) ? config.events : [];
     const gcal = config.googleCalendar || {};
     const calendarId = (gcal.calendarId || "").trim();
+    const apiKey = (gcal.apiKey || "").trim();
+    const formUrl = (config.links && config.links.form) || "";
 
-    // 1. Botão de assinar Google Calendar + aba de embed oficial (se calendarId existir)
+    // 1. Configura botão "Assinar no Google Calendar" e iframe oficial quando há calendarId
     if (subscribeSlot) {
       if (calendarId) {
         const subscribeUrl = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(
           calendarId
         )}`;
-        subscribeSlot.replaceChildren(
+        const buttons = [
           el("a", {
             href: subscribeUrl,
             target: "_blank",
             rel: "noopener noreferrer",
-            className: "btn btn--secondary btn--sm",
+            className: "btn btn--primary btn--sm",
             textContent: "+ Assinar no Google Calendar ↗",
-          })
-        );
+          }),
+        ];
+        if (formUrl) {
+          buttons.push(
+            el("a", {
+              href: formUrl,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              className: "btn btn--secondary btn--sm",
+              textContent: "Formulário de inscrição ↗",
+            })
+          );
+        }
+        subscribeSlot.replaceChildren(...buttons);
       } else {
         subscribeSlot.replaceChildren(
           el("span", { className: "channel-chip channel-chip--soon" }, [
@@ -286,8 +355,7 @@
       }
     }
 
-    if (calendarId && tabsEl && gcalIframe && nativeView && googleView) {
-      tabsEl.hidden = false;
+    if (calendarId && gcalIframe) {
       const embedParams = new URLSearchParams({
         src: calendarId,
         ctz: gcal.timezone || TIMEZONE,
@@ -295,22 +363,45 @@
         showPrint: "0",
         showCalendars: "0",
         showTz: "1",
-        mode: "MONTH",
+        mode: gcal.embedMode || "MONTH",
       });
       gcalIframe.src = `https://calendar.google.com/calendar/embed?${embedParams.toString()}`;
-
-      const tabButtons = tabsEl.querySelectorAll("[data-agenda-view]");
-      tabButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const view = btn.dataset.agendaView;
-          tabButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
-          nativeView.hidden = view !== "native";
-          googleView.hidden = view !== "google";
-        });
-      });
     }
 
-    // 2. Próximo encontro em destaque
+    // 2. Modo Embed Direto (calendarId informado, sem apiKey): mostra direto o Google Calendar oficial!
+    if (calendarId && !apiKey && nativeView && googleView) {
+      nextEventContainer.hidden = true;
+      if (tabsEl) tabsEl.hidden = true;
+      nativeView.hidden = true;
+      googleView.hidden = false;
+      return;
+    }
+
+    // 3. Carrega eventos (da Google Calendar API se houver apiKey, ou fallback de config.js)
+    let events = Array.isArray(config.events) ? config.events : [];
+    if (calendarId && apiKey) {
+      try {
+        const fetched = await fetchGoogleCalendarEvents(calendarId, apiKey);
+        if (fetched.length > 0) events = fetched;
+      } catch {
+        // Fallback gracioso para embed ou config.events caso a API falhe
+      }
+
+      if (tabsEl && nativeView && googleView) {
+        tabsEl.hidden = false;
+        const tabButtons = tabsEl.querySelectorAll("[data-agenda-view]");
+        tabButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const view = btn.dataset.agendaView;
+            tabButtons.forEach((b) => b.classList.toggle("is-active", b === btn));
+            nativeView.hidden = view !== "native";
+            googleView.hidden = view !== "google";
+          });
+        });
+      }
+    }
+
+    // 4. Próximo encontro em destaque
     const now = new Date();
     const upcomingScheduled = events
       .filter((ev) => {
