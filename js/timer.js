@@ -13,6 +13,7 @@
   const pauseBtn = document.getElementById("timer-pause");
   const stopBtn = document.getElementById("timer-stop");
   const rotateBtn = document.getElementById("timer-rotate");
+  const resetRoundsBtn = document.getElementById("timer-reset-rounds");
   const soundBtn = document.getElementById("timer-sound-btn");
   const soundIcon = document.getElementById("timer-sound-icon");
   const fullscreenBtn = document.getElementById("timer-fullscreen-btn");
@@ -202,6 +203,10 @@
     startBtn.disabled = running;
     pauseBtn.disabled = !running;
     stopBtn.disabled = !running && remainingSeconds === totalSeconds;
+    if (resetRoundsBtn) {
+      resetRoundsBtn.disabled =
+        roundNumber === 1 && !running && remainingSeconds === totalSeconds;
+    }
 
     if (remainingSeconds === 0) {
       statusEl.textContent = "⏰ Tempo esgotado! Troque a dupla.";
@@ -353,6 +358,13 @@
     renderTimer();
   }
 
+  function resetRounds() {
+    clearTick();
+    roundNumber = 1;
+    remainingSeconds = totalSeconds;
+    renderTimer();
+  }
+
   function toggleSound() {
     soundEnabled = !soundEnabled;
     soundBtn.setAttribute("aria-pressed", String(soundEnabled));
@@ -378,6 +390,9 @@
   pauseBtn.addEventListener("click", pauseTimer);
   stopBtn.addEventListener("click", stopTimer);
   rotateBtn.addEventListener("click", rotatePair);
+  if (resetRoundsBtn) {
+    resetRoundsBtn.addEventListener("click", resetRounds);
+  }
   soundBtn.addEventListener("click", toggleSound);
 
   if (fullscreenBtn) {
@@ -454,6 +469,9 @@
     } else if (event.key.toLowerCase() === "n") {
       event.preventDefault();
       rotatePair();
+    } else if (event.key.toLowerCase() === "r") {
+      event.preventDefault();
+      resetRounds();
     } else if (event.key.toLowerCase() === "f") {
       event.preventDefault();
       toggleFullscreen();
