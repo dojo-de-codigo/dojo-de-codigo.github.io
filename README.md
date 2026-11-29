@@ -4,19 +4,23 @@ Repositório do site oficial do **Dojô de Código**, publicado via GitHub Pages
 
 👉 **https://dojo-de-codigo.github.io/**
 
-## ✨ O que existe no site
+## ✨ Recursos do site
 - Apresentação do formato de Coding Dojo (piloto, copiloto, rodadas e regras de ouro)
-- Cartão de **Próximo Encontro** configurável
+- **Agenda & Calendário interativo** com integração ao **Google Calendar** (`+ Google Calendar`, download `.ics`, assinatura da agenda pública e embed opcional)
 - Listagem **automática** dos repositórios de katas criados na organização `dojo-de-codigo` via API pública do GitHub
-- **Timer de Dojo ao vivo** com controle de rodadas (5, 7 e 10 min), alerta sonoro e fila automática de rotação entre Piloto e Copiloto
+- **Timer de Dojo ao vivo** com edição livre de tempo (`min`/`seg`), presets rápidos (`5`, `7`, `10 min`), controles `Start` / `Pause` / `Stop`, alerta sonoro e fila automática de rotação entre Piloto e Copiloto
 - Zero etapa de build (HTML, CSS e JS puros) — fácil de manter e contribuir
 
-## 🛠️ Como atualizar o próximo encontro ou links
+## 📅 Como gerenciar eventos e conectar o Google Calendar
 Edite apenas o arquivo [`js/config.js`](./js/config.js):
 
-- **`nextEvent`**: altere `scheduled` para `true` e preencha título, data, horário e link de inscrição.
-- **`links`**: adicione os links do canal do YouTube, formulário de inscrição ou comunidade (Discord/WhatsApp).
-- **`starterKatas`**: katas sugeridos exibidos enquanto ainda não há repositórios `dojo-*` publicados.
+1. **Cadastrar ou agendar um encontro (`events`)**:
+   - Preencha `start` no formato ISO com fuso horário (ex.: `"2026-12-10T19:30:00-03:00"`), `status: "confirmed"` e `durationMinutes`.
+   - O dia aparecerá automaticamente destacado no calendário da página com botões **+ Google Calendar** e **Baixar .ics**.
+2. **Conectar a agenda pública oficial no Google Calendar (`googleCalendar.calendarId`)**:
+   - No Google Calendar, crie uma agenda chamada **Dojô de Código** e marque **Tornar disponível ao público**.
+   - Em *Configurações > Integrar agenda*, copie o **ID da agenda** (`...@group.calendar.google.com`) e cole em `googleCalendar.calendarId`.
+   - Isso libera automaticamente o botão **Assinar no Google Calendar** e a aba de visualização oficial do Google Calendar no site.
 
 ## 💻 Rodando localmente
 Como o site é estático, basta abrir `index.html` ou subir um servidor local simples:

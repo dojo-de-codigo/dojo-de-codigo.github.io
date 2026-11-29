@@ -49,7 +49,7 @@
 
       <nav class="nav" id="nav-menu" aria-label="Navegação principal">
         <a href="#como-funciona">Como funciona</a>
-        <a href="#proximo-encontro">Próximo encontro</a>
+        <a href="#agenda">Agenda</a>
         <a href="#katas">Katas &amp; Repos</a>
         <a href="#timer">Timer ao vivo</a>
         <a href="#participar">Participar</a>
@@ -240,11 +240,71 @@
       </div>
     </section>
 
-    <!-- Próximo Encontro -->
-    <section class="section section--tinted" id="proximo-encontro">
+    <!-- Agenda & Calendário -->
+    <section class="section section--tinted" id="agenda">
       <div class="container">
+        <div class="section__head section__head--row">
+          <div>
+            <span class="eyebrow">Calendário &amp; Encontros</span>
+            <h2>Agenda do Dojô</h2>
+            <p>
+              Confira o próximo encontro e o calendário de sessões. Quando um encontro tiver data confirmada, você pode adicioná-lo com 1 clique ao seu <strong>Google Calendar</strong> ou baixar o arquivo <code>.ics</code>.
+            </p>
+          </div>
+          <div class="agenda-header-actions" id="calendar-subscribe-slot">
+            <!-- Botão de assinar Google Calendar populado via js/app.js -->
+          </div>
+        </div>
+
         <div class="event-card reveal" id="next-event-card">
-          <!-- Populado dinamicamente por js/app.js com base em js/config.js -->
+          <!-- Destaque do próximo encontro populado por js/app.js -->
+        </div>
+
+        <div class="agenda-tabs" id="agenda-tabs" hidden>
+          <button type="button" class="chip is-active" data-agenda-view="native">Calendário do Dojô</button>
+          <button type="button" class="chip" data-agenda-view="google">Google Calendar oficial</button>
+        </div>
+
+        <div class="agenda-board reveal" id="agenda-native-view">
+          <!-- Mini-calendário mensal interativo -->
+          <div class="card cal-widget">
+            <div class="cal-widget__header">
+              <button type="button" class="icon-btn icon-btn--sm" id="cal-prev" aria-label="Mês anterior">‹</button>
+              <div class="cal-widget__title-wrap">
+                <h3 class="cal-widget__month" id="cal-month-label">—</h3>
+                <button type="button" class="link-btn" id="cal-today">Hoje</button>
+              </div>
+              <button type="button" class="icon-btn icon-btn--sm" id="cal-next" aria-label="Próximo mês">›</button>
+            </div>
+
+            <div class="cal-weekdays" aria-hidden="true">
+              <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+            </div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendário mensal de encontros"></div>
+
+            <div class="cal-legend">
+              <span><i class="cal-dot cal-dot--today"></i> Hoje</span>
+              <span><i class="cal-dot cal-dot--event"></i> Dia de Dojô</span>
+            </div>
+          </div>
+
+          <!-- Lista de próximos eventos -->
+          <div class="card agenda-list-panel">
+            <div class="agenda-list-panel__head">
+              <h3 id="agenda-list-title">Próximas sessões</h3>
+              <button type="button" class="link-btn" id="agenda-clear-filter" hidden>Ver todos</button>
+            </div>
+            <div class="agenda-list" id="agenda-list" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Embed oficial opcional do Google Calendar (ativado automaticamente via js/config.js) -->
+        <div class="card gcal-embed-wrap" id="agenda-google-view" hidden>
+          <iframe
+            id="gcal-iframe"
+            title="Calendário oficial do Dojô de Código no Google Calendar"
+            loading="lazy"
+          ></iframe>
         </div>
       </div>
     </section>
@@ -290,7 +350,7 @@
           <!-- Painel do cronômetro -->
           <div class="card timer-panel">
             <div class="timer-panel__top">
-              <div class="duration-group" role="group" aria-label="Duração da rodada">
+              <div class="duration-group" role="group" aria-label="Duração rápida da rodada">
                 <button type="button" class="chip is-active" data-minutes="5">5 min</button>
                 <button type="button" class="chip" data-minutes="7">7 min</button>
                 <button type="button" class="chip" data-minutes="10">10 min</button>
@@ -300,6 +360,19 @@
                 <span class="sr-only">Alternar som</span>
               </button>
             </div>
+
+            <form class="timer-custom" id="timer-custom-form" aria-label="Definir tempo personalizado">
+              <span class="timer-custom__label">Tempo:</span>
+              <div class="timer-custom__inputs">
+                <label class="sr-only" for="timer-custom-min">Minutos</label>
+                <input type="number" id="timer-custom-min" min="0" max="120" value="5" inputmode="numeric" aria-label="Minutos">
+                <span class="timer-custom__sep" aria-hidden="true">m</span>
+                <label class="sr-only" for="timer-custom-sec">Segundos</label>
+                <input type="number" id="timer-custom-sec" min="0" max="59" value="0" inputmode="numeric" aria-label="Segundos">
+                <span class="timer-custom__sep" aria-hidden="true">s</span>
+              </div>
+              <button type="submit" class="chip timer-custom__apply">Aplicar</button>
+            </form>
 
             <div class="timer-ring-wrap">
               <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
@@ -314,9 +387,10 @@
             </div>
 
             <div class="timer-controls">
-              <button type="button" class="btn btn--primary" id="timer-toggle">Iniciar rodada</button>
-              <button type="button" class="btn btn--secondary" id="timer-rotate">Trocar dupla ↻</button>
-              <button type="button" class="btn btn--ghost" id="timer-reset">Resetar</button>
+              <button type="button" class="btn btn--primary btn--sm" id="timer-start">▶ Start</button>
+              <button type="button" class="btn btn--secondary btn--sm" id="timer-pause" disabled>⏸ Pause</button>
+              <button type="button" class="btn btn--outline btn--sm" id="timer-stop">⏹ Stop</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="timer-rotate">↻ Trocar dupla</button>
             </div>
           </div>
 
@@ -459,6 +533,7 @@
 
       <div class="footer__links">
         <a href="#como-funciona">Como funciona</a>
+        <a href="#agenda">Agenda</a>
         <a href="#katas">Katas</a>
         <a href="#timer">Timer</a>
         <a href="https://github.com/dojo-de-codigo" target="_blank" rel="noopener noreferrer">GitHub</a>
