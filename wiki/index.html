@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki &amp; Guia Oficial · {dojô de código}</title>
+  <meta name="description" content="Documentação completa do Dojô de Código: como funciona um Coding Dojo, como participar, como organizar uma sessão do zero e como usar o template de repositórios.">
+  <meta name="theme-color" content="#9E12C6">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#wiki-content">Pular para a documentação</a>
+
+  <!-- Navbar -->
+  <header class="navbar" id="topo">
+    <div class="container navbar__inner">
+      <a href="../" class="brand" aria-label="Dojô de Código — Início">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="../assets/logo.png" alt="" width="36" height="36">
+        </span>
+        <span class="brand__text">
+          <span class="brand__brace">{</span>dojô de código<span class="brand__brace">}</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="nav-menu" aria-label="Navegação principal">
+        <a href="../">Início</a>
+        <a href="../#agenda">Agenda</a>
+        <a href="../#katas">Katas &amp; Repos</a>
+        <a href="./" class="is-current" aria-current="page">Wiki</a>
+        <a href="../timer/">Timer ao vivo</a>
+        <a href="https://github.com/dojo-de-codigo" class="btn btn--sm btn--outline nav__cta" target="_blank" rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container wiki-layout">
+    <!-- Sidebar da Wiki -->
+    <aside class="wiki-sidebar" aria-label="Índice da Wiki">
+      <div class="wiki-sidebar__card">
+        <div class="wiki-sidebar__head">
+          <span class="eyebrow">Documentação</span>
+          <h2>Wiki do Dojô</h2>
+        </div>
+
+        <label class="sr-only" for="wiki-search">Buscar na Wiki</label>
+        <input
+          type="search"
+          id="wiki-search"
+          class="wiki-search"
+          placeholder="Filtrar tópicos..."
+          autocomplete="off"
+        >
+
+        <nav class="wiki-toc" id="wiki-toc" aria-label="Seções da documentação">
+          <a href="#o-que-e" class="is-active">1. O que é um Coding Dojo</a>
+          <a href="#como-funciona">2. Como funciona na prática</a>
+          <a href="#como-participar">3. Como participar</a>
+          <a href="#como-organizar">4. Como organizar um Dojô</a>
+          <a href="#template-repo">5. Usar o Template de Repo</a>
+          <a href="#banco-katas">6. Banco de Katas sugeridos</a>
+          <a href="#faq">7. Código de Conduta &amp; FAQ</a>
+        </nav>
+
+        <div class="wiki-sidebar__links">
+          <a href="https://github.com/dojo-de-codigo/dojo-template" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+            Usar dojo-template ↗
+          </a>
+          <a href="../timer/" class="btn btn--secondary btn--sm">
+            Abrir Timer em tela cheia
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo principal da Wiki -->
+    <main class="wiki-content" id="wiki-content">
+      <div class="wiki-hero">
+        <span class="eyebrow">Manual da Comunidade · Aberto &amp; Reutilizável</span>
+        <h1>Guia Completo do {dojô de código}</h1>
+        <p>
+          Tudo o que você precisa saber para <strong>entender</strong> a dinâmica de um Coding Dojo, <strong>participar</strong> do seu primeiro encontro, <strong>organizar</strong> uma sessão ao vivo e <strong>criar repositórios</strong> padronizados usando nosso template oficial.
+        </p>
+        <div class="wiki-quick-cards">
+          <a href="#como-participar" class="wiki-quick-card">
+            <strong>👋 Sou participante</strong>
+            <span>Como funciona e como entrar no próximo encontro</span>
+          </a>
+          <a href="#como-organizar" class="wiki-quick-card">
+            <strong>🎤 Quero organizar</strong>
+            <span>Roteiro cronometrado + Timer + Retrospectiva</span>
+          </a>
+          <a href="#template-repo" class="wiki-quick-card">
+            <strong>📦 Criar repo de kata</strong>
+            <span>Passo a passo com o dojo-template oficial</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 1. O que é -->
+      <article class="wiki-article" id="o-que-e" data-wiki-section>
+        <span class="wiki-section-num">01</span>
+        <h2>O que é um Coding Dojo?</h2>
+        <p>
+          Um <strong>Coding Dojo</strong> é um encontro colaborativo onde pessoas desenvolvedoras de qualquer nível se reúnem para praticar programação resolvendo um desafio bem definido (chamado de <strong>kata</strong>) em grupo, sem a pressão de prazos de produção.
+        </p>
+        <p>
+          Assim como em um dojô de artes marciais, o foco não é "vencer" nem terminar o problema correndo — o foco é <strong>treinar técnica, comunicação, leitura de código, testes e trabalho em equipe</strong> em um ambiente seguro.
+        </p>
+        <div class="wiki-callout">
+          <strong>Princípio central:</strong> um Dojô de sucesso não é aquele em que terminamos o desafio completo, mas aquele em que todo mundo aprendeu algo novo, participou à vontade e saiu com vontade de voltar.
+        </div>
+      </article>
+
+      <!-- 2. Como funciona -->
+      <article class="wiki-article" id="como-funciona" data-wiki-section>
+        <span class="wiki-section-num">02</span>
+        <h2>Como funciona na prática</h2>
+        <p>
+          No <strong>{dojô de código}</strong>, usamos principalmente o formato <strong>Randori</strong>: existe apenas um computador (ou tela compartilhada) projetado para todo o grupo e as pessoas se revezam em rodadas cronometradas de <strong>5 a 7 minutos</strong>.
+        </p>
+
+        <h3>Os 4 papéis durante a sessão</h3>
+        <div class="wiki-grid-2">
+          <div class="wiki-box">
+            <h4>⌨️ Piloto</h4>
+            <p>É quem está com as mãos no teclado escrevendo código e testes. Não precisa saber a resposta sozinho — conversa o tempo todo com o Copiloto.</p>
+          </div>
+          <div class="wiki-box">
+            <h4>🧭 Copiloto</h4>
+            <p>Senta ao lado (ou fala junto na call) orientando a estratégia, lembrando casos de borda e ajudando o Piloto a pensar em voz alta.</p>
+          </div>
+          <div class="wiki-box">
+            <h4>👏 Plateia</h4>
+            <p>Acompanha o código, aprende junto, sugere ideias nos momentos permitidos e aguarda sua vez na fila (se quiser ir ao teclado).</p>
+          </div>
+          <div class="wiki-box">
+            <h4>🥋 Facilitador(a)</h4>
+            <p>Cuida do relógio, apresenta o desafio, mantém o ambiente acolhedor, garante a rotação e conduz a retrospectiva final.</p>
+          </div>
+        </div>
+
+        <h3>Como funciona a rotação?</h3>
+        <ol class="wiki-steps">
+          <li>O cronômetro dispara (5 ou 7 minutos) no nosso <a href="../timer/">Timer ao vivo</a>.</li>
+          <li>Quando o alerta toca, mesmo no meio de uma linha, a rodada termina com aplausos!</li>
+          <li>O <strong>Piloto</strong> volta para a plateia (fim da fila).</li>
+          <li>O <strong>Copiloto</strong> assume como novo <strong>Piloto</strong>.</li>
+          <li>A próxima pessoa da fila assume como novo <strong>Copiloto</strong>.</li>
+        </ol>
+
+        <h3>TDD, Baby Steps e a regra do sinal</h3>
+        <ul class="wiki-bullets">
+          <li><strong>Passos de bebê (Baby Steps):</strong> escrevemos um teste bem pequeno que falha (<em>vermelho</em>), escrevemos o código mais simples que faz o teste passar (<em>verde</em>) e só então melhoramos o código (<em>refatoração</em>).</li>
+          <li><strong>🔴 Sinal vermelho = silêncio da plateia:</strong> enquanto os testes estiverem falhando, apenas Piloto e Copiloto conversam. Isso evita sobrecarga de 10 opiniões ao mesmo tempo!</li>
+          <li><strong>🟢 Sinal verde = conversa aberta:</strong> assim que os testes passam, a plateia pode tirar dúvidas, sugerir refatorações e propor o próximo caso de teste.</li>
+        </ul>
+      </article>
+
+      <!-- 3. Como participar -->
+      <article class="wiki-article" id="como-participar" data-wiki-section>
+        <span class="wiki-section-num">03</span>
+        <h2>Como participar de um encontro</h2>
+        <p>Você não precisa ser sênior, não precisa conhecer a linguagem escolhida de cor e nem é obrigado(a) a assumir o teclado no seu primeiro dia.</p>
+
+        <ol class="wiki-steps">
+          <li><strong>Acompanhe a agenda:</strong> assine o <a href="../#agenda">Google Calendar oficial</a> para receber as datas automaticamente.</li>
+          <li><strong>Faça sua inscrição:</strong> preencha o <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqgbpG34hdU0JmzkufgAgJi7sGYoXqKi2VzHzV-5Q7ZbJpgQ/viewform" target="_blank" rel="noopener noreferrer">formulário oficial de inscrição ↗</a> (leva menos de 1 minuto).</li>
+          <li><strong>No dia do encontro:</strong> entre no horário combinado, dê um oi no chat/voz e diga se quer entrar na fila de rotação ou apenas assistir.</li>
+          <li><strong>Depois do encontro:</strong> clone o repositório do dia em <a href="https://github.com/dojo-de-codigo" target="_blank" rel="noopener noreferrer">@dojo-de-codigo</a>, rode os testes localmente e, se quiser, envie sua própria solução alternativa via Pull Request!</li>
+        </ol>
+
+        <div class="wiki-callout wiki-callout--lime">
+          <strong>Dica para quem está começando:</strong> entrar como <em>Piloto</em> pela primeira vez é mais tranquilo do que parece — você nunca fica sozinho(a), porque o Copiloto te guia passo a passo!
+        </div>
+      </article>
+
+      <!-- 4. Como organizar -->
+      <article class="wiki-article" id="como-organizar" data-wiki-section>
+        <span class="wiki-section-num">04</span>
+        <h2>Como organizar e facilitar um Coding Dojo</h2>
+        <p>Qualquer pessoa da comunidade pode facilitar um encontro seguindo este roteiro pronto para sessões de <strong>90 minutos</strong>.</p>
+
+        <h3>📋 Antes do encontro (checklist do organizador)</h3>
+        <ul class="wiki-bullets">
+          <li><strong>Escolha o kata:</strong> prefira problemas claros, sem dependências externas pesadas e com evolução gradual (veja o <a href="#banco-katas">Banco de Katas</a> abaixo).</li>
+          <li><strong>Crie o evento na Agenda:</strong> cadastre data, horário e link da call no Google Agenda do Dojô (aparece automaticamente em <code>dojo-de-codigo.github.io/#agenda</code>).</li>
+          <li><strong>Atualize o formulário reutilizável:</strong> troque data, tema e a opção da edição no Google Forms (o link permanece o mesmo!).</li>
+          <li><strong>Prepare o repositório usando o template:</strong> crie <code>dojo-NNN-nome</code> a partir do <a href="#template-repo"><code>dojo-template</code></a> com pelo menos 1 teste dummy já rodando — assim ninguém perde 20 minutos instalando ambiente ao vivo.</li>
+          <li><strong>Abra o Timer em outra tela/janela:</strong> <a href="../timer/">dojo-de-codigo.github.io/timer/</a> (use <code>F</code> para tela cheia).</li>
+        </ul>
+
+        <h3>⏱️ Roteiro cronometrado de 90 minutos</h3>
+        <div class="wiki-table-wrap">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Etapa</th>
+                <th>Tempo</th>
+                <th>O que fazer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Abertura &amp; Boas-vindas</strong></td>
+                <td>10 min</td>
+                <td>Receba a turma, explique rapidamente Piloto/Copiloto/Sinal Vermelho-Verde e apresente o enunciado do kata com 2 ou 3 exemplos.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Fila &amp; Aquecimento</strong></td>
+                <td>5 min</td>
+                <td>Monte a fila no <a href="../timer/">Timer</a> (quem quiser participar do teclado), valide o teste inicial rodando e inicie a Rodada #1.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Rodadas de Código (Randori)</strong></td>
+                <td>60 min</td>
+                <td>~8 a 10 rodadas de 5 ou 7 min. Garanta trocas pontuais, incentive commits curtos a cada 2–3 rodadas e mantenha o clima leve.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Retrospectiva</strong></td>
+                <td>10 min</td>
+                <td>Pergunte a todos: <em>✅ O que funcionou bem?</em>, <em>🔧 O que melhorar?</em> e <em>💡 O que aprendemos?</em>. Anote em <code>RETROSPECTIVA.md</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>5. Fechamento &amp; Push</strong></td>
+                <td>5 min</td>
+                <td>Adicione os créditos dos participantes no <code>README.md</code>, dê <code>git push</code> para a <code>main</code> e convide para o próximo encontro!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 5. Template de Repositório -->
+      <article class="wiki-article" id="template-repo" data-wiki-section>
+        <span class="wiki-section-num">05</span>
+        <h2>Como usar o Template de Repositório (<code>dojo-template</code>)</h2>
+        <p>
+          Mantemos um repositório template oficial em <a href="https://github.com/dojo-de-codigo/dojo-template" target="_blank" rel="noopener noreferrer"><strong>dojo-de-codigo/dojo-template</strong></a> para que todos os desafios tenham o mesmo padrão de documentação, pastas, retrospectiva e guia de contribuição.
+        </p>
+
+        <div class="wiki-callout">
+          <strong>Integração automática com o site:</strong> assim que você cria qualquer repositório <strong>público</strong> na organização <code>dojo-de-codigo</code> (ex.: <code>dojo-001-fizzbuzz</code>), o site lê a API do GitHub e exibe o card automaticamente na seção <a href="../#katas">Katas &amp; Encontros</a> — com nome, descrição, linguagem principal e as 3 primeiras tags (<em>topics</em>)!
+        </div>
+
+        <h3>Opção A — Pelo navegador (mais rápido)</h3>
+        <ol class="wiki-steps">
+          <li>Acesse <a href="https://github.com/dojo-de-codigo/dojo-template" target="_blank" rel="noopener noreferrer">github.com/dojo-de-codigo/dojo-template</a>.</li>
+          <li>Clique no botão verde <strong>Use this template</strong> → <strong>Create a new repository</strong>.</li>
+          <li>Escolha <strong>Owner:</strong> <code>dojo-de-codigo</code> e dê o nome no padrão <code>dojo-NNN-nome-do-kata</code> (ex.: <code>dojo-001-fizzbuzz</code>).</li>
+          <li>Preencha a <strong>Description</strong> (ela aparece no card do site!) e marque <strong>Public</strong>.</li>
+          <li>Na página do novo repo, clique em ⚙️ <strong>About</strong> e adicione <strong>Topics</strong> como <code>coding-dojo</code>, <code>kata</code>, <code>tdd</code>.</li>
+          <li>Edite os campos <code>[ ]</code> do <code>README.md</code> com o enunciado, comandos de teste e participantes.</li>
+        </ol>
+
+        <h3>Opção B — Pelo terminal com GitHub CLI (<code>gh</code>)</h3>
+        <div class="wiki-code-block">
+          <div class="wiki-code-block__head">
+            <span>Terminal (PowerShell / Bash)</span>
+            <button type="button" class="chip wiki-copy-btn" data-copy-target="cmd-create-repo">Copiar</button>
+          </div>
+          <pre><code id="cmd-create-repo">gh repo create dojo-de-codigo/dojo-001-fizzbuzz \
+  --template dojo-de-codigo/dojo-template \
+  --public \
+  --description "Dojô #001 — Desafio FizzBuzz resolvido ao vivo em grupo usando TDD."</code></pre>
+        </div>
+
+        <h3>Estrutura padrão gerada pelo template</h3>
+        <div class="wiki-code-block">
+          <pre><code>dojo-001-fizzbuzz/
+├── .github/
+│   └── PULL_REQUEST_TEMPLATE.md   # Modelo para PRs de soluções da comunidade
+├── src/                           # Código da solução construída ao vivo
+├── tests/                         # Testes unitários (TDD)
+├── README.md                      # Enunciado, exemplos, como rodar e participantes
+├── RETROSPECTIVA.md               # Registro da retrospectiva final
+├── CONTRIBUTING.md                # Como contribuir com novas soluções
+├── COMO_USAR_TEMPLATE.md          # Checklist do organizador (pode apagar após criar)
+├── .gitignore                     # Base multi-linguagem
+└── LICENSE                        # Licença MIT</code></pre>
+        </div>
+      </article>
+
+      <!-- 6. Banco de Katas -->
+      <article class="wiki-article" id="banco-katas" data-wiki-section>
+        <span class="wiki-section-num">06</span>
+        <h2>Banco de Katas sugeridos</h2>
+        <p>Precisa de inspiração para escolher o próximo desafio? Estes katas funcionam muito bem em sessões de 60 a 90 minutos:</p>
+
+        <div class="wiki-table-wrap">
+          <table class="wiki-table">
+            <thead>
+              <tr>
+                <th>Kata</th>
+                <th>Nível</th>
+                <th>Foco principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>FizzBuzz</strong></td>
+                <td><span class="repo-card__badge">Iniciante</span></td>
+                <td>Ciclo TDD, Baby Steps e refatoração simples</td>
+              </tr>
+              <tr>
+                <td><strong>Detector de Palíndromos</strong></td>
+                <td><span class="repo-card__badge">Iniciante</span></td>
+                <td>Normalização de strings, acentos, espaços e pontuação</td>
+              </tr>
+              <tr>
+                <td><strong>Jokenpô (Pedra, Papel, Tesoura, Lagarto, Spock)</strong></td>
+                <td><span class="repo-card__badge">Iniciante</span></td>
+                <td>Modelagem de regras extensíveis sem cascata de <code>if/else</code></td>
+              </tr>
+              <tr>
+                <td><strong>Conversor de Números Romanos</strong></td>
+                <td><span class="repo-card__badge">Intermediário</span></td>
+                <td>Tabelas de mapeamento, lógica de subtração e código limpo</td>
+              </tr>
+              <tr>
+                <td><strong>Caixa Eletrônico (Troco mínimo)</strong></td>
+                <td><span class="repo-card__badge">Intermediário</span></td>
+                <td>Algoritmos gulosos, validações e casos impossíveis</td>
+              </tr>
+              <tr>
+                <td><strong>Jogo da Vida de Conway</strong></td>
+                <td><span class="repo-card__badge">Avançado</span></td>
+                <td>Matrizes, vizinhança, estado imutável e visualização no terminal</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- 7. Código de Conduta & FAQ -->
+      <article class="wiki-article" id="faq" data-wiki-section>
+        <span class="wiki-section-num">07</span>
+        <h2>Código de Conduta &amp; Perguntas Frequentes</h2>
+
+        <h3>🤝 Nosso Código de Conduta (resumo)</h3>
+        <ul class="wiki-bullets">
+          <li><strong>Respeito sempre:</strong> não toleramos assédio, ironias sobre o nível técnico de alguém ou comentários discriminatórios.</li>
+          <li><strong>Crítica ao código, nunca à pessoa:</strong> diga "podemos simplificar essa função?" em vez de "você fez errado".</li>
+          <li><strong>Espaço para todas as vozes:</strong> incentive quem está quieto(a) a participar e evite monopolizar a conversa.</li>
+        </ul>
+
+        <h3>❓ Perguntas frequentes</h3>
+        <div class="wiki-faq">
+          <details open>
+            <summary>Preciso ter experiência ou dominar a linguagem do dia?</summary>
+            <p>De jeito nenhum! O Dojô é justamente para praticar e aprender em grupo. Quem nunca usou a linguagem do dia pode participar normalmente — o Copiloto e a sala ajudam na sintaxe.</p>
+          </details>
+          <details>
+            <summary>Sou obrigado(a) a compartilhar tela ou digitar código?</summary>
+            <p>Não. Você pode participar apenas assistindo, tirando dúvidas e dando sugestões nos momentos de sinal verde, e entrar na fila de Piloto/Copiloto só quando se sentir confortável.</p>
+          </details>
+          <details>
+            <summary>Como faço para usar minha própria solução depois do encontro?</summary>
+            <p>Basta fazer um fork do repositório do encontro em <code>github.com/dojo-de-codigo</code>, colocar sua versão em <code>solucoes/seu-usuario-linguagem/</code> e abrir um Pull Request.</p>
+          </details>
+          <details>
+            <summary>Posso usar este formato e o Timer no meu time ou empresa?</summary>
+            <p>Sim! Todo o material, o <a href="../timer/">Timer</a> e o <a href="https://github.com/dojo-de-codigo/dojo-template" target="_blank" rel="noopener noreferrer"><code>dojo-template</code></a> são abertos sob licença MIT para qualquer pessoa ou equipe usar.</p>
+          </details>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="../" class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <img src="../assets/logo.png" alt="" width="30" height="30">
+          </span>
+          <span class="brand__text">
+            <span class="brand__brace">{</span>dojô de código<span class="brand__brace">}</span>
+          </span>
+        </a>
+        <p>Feito com ❤️ por e para a comunidade. Bora codar juntos!</p>
+      </div>
+
+      <div class="footer__links">
+        <a href="../">Início</a>
+        <a href="../#agenda">Agenda</a>
+        <a href="../#katas">Katas</a>
+        <a href="./">Wiki</a>
+        <a href="../timer/">Timer</a>
+        <a href="https://github.com/dojo-de-codigo/dojo-template" target="_blank" rel="noopener noreferrer">Template</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/wiki.js"></script>
+</body>
+</html>

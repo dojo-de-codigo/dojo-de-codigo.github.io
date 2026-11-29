@@ -816,7 +816,7 @@
     const filtersEl = document.getElementById("repo-filters");
     if (!container || !filtersEl) return;
 
-    const ignoredRepos = new Set([".github", `${ORG}.github.io`]);
+    const ignoredRepos = new Set([".github", `${ORG}.github.io`, "dojo-template"]);
 
     try {
       const response = await fetch(

@@ -203,10 +203,6 @@
     startBtn.disabled = running;
     pauseBtn.disabled = !running;
     stopBtn.disabled = !running && remainingSeconds === totalSeconds;
-    if (resetRoundsBtn) {
-      resetRoundsBtn.disabled =
-        roundNumber === 1 && !running && remainingSeconds === totalSeconds;
-    }
 
     if (remainingSeconds === 0) {
       statusEl.textContent = "⏰ Tempo esgotado! Troque a dupla.";
@@ -363,6 +359,7 @@
     roundNumber = 1;
     remainingSeconds = totalSeconds;
     renderTimer();
+    statusEl.textContent = "Reiniciado · Rodada #1";
   }
 
   function toggleSound() {
