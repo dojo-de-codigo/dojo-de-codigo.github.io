@@ -9,7 +9,8 @@ export function renderChannelsSection(links) {
 
   const items = [
     { label: "GitHub (@dojo-de-codigo)", url: links.github },
-    { label: "Formulário de participação", url: links.form },
+    { label: "Formulário de inscrição", url: links.form },
+    { label: "Formulário de feedback", url: links.feedback },
     { label: "Canal no YouTube", url: links.youtube },
     { label: "Comunidade", url: links.community },
   ];

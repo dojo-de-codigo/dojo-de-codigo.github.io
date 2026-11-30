@@ -67,7 +67,7 @@
 
         <nav class="wiki-toc" id="wiki-toc" aria-label="Seções da documentação">
           <a href="#o-que-e" class="is-active">1. O que é um Coding Dojo</a>
-          <a href="#como-funciona">2. Como funciona na prática</a>
+          <a href="#como-funciona">2. Como funciona e formatos</a>
           <a href="#como-participar">3. Como participar</a>
           <a href="#como-organizar">4. Como organizar um Dojô</a>
           <a href="#template-repo">5. Usar o Template de Repo</a>
@@ -123,15 +123,42 @@
         <div class="wiki-callout">
           <strong>Princípio central:</strong> um Dojô de sucesso não é aquele em que terminamos o desafio completo, mas aquele em que todo mundo aprendeu algo novo, participou à vontade e saiu com vontade de voltar.
         </div>
+
+        <h3>📚 Leituras recomendadas</h3>
+        <ul class="wiki-bullets">
+          <li><a href="https://pt.wikipedia.org/wiki/Coding_Dojo" target="_blank" rel="noopener noreferrer">Coding Dojo — Wikipédia ↗</a> (origem, história e princípios fundamentais)</li>
+          <li><a href="https://www.devmedia.com.br/o-que-e-o-coding-dojo/30517" target="_blank" rel="noopener noreferrer">O que é o Coding Dojo? — DevMedia ↗</a> (explicação prática em português sobre dinâmica e formatos)</li>
+          <li><a href="https://wonderingsolutions.com/notes/agentic-development-dojo/" target="_blank" rel="noopener noreferrer">The Agentic Development Dojo Playbook — Wondering Solutions ↗</a> (como praticar desenvolvimento assistido por agentes de IA em formato dojo)</li>
+        </ul>
       </article>
 
       <!-- 2. Como funciona -->
       <article class="wiki-article" id="como-funciona" data-wiki-section>
         <span class="wiki-section-num">02</span>
-        <h2>Como funciona na prática</h2>
+        <h2>Como funciona &amp; Formatos de Dojô</h2>
         <p>
-          No <strong>{dojô de código}</strong>, usamos principalmente o formato <strong>Randori</strong>: existe apenas um computador (ou tela compartilhada) projetado para todo o grupo e as pessoas se revezam em rodadas cronometradas de <strong>5 a 7 minutos</strong>.
+          No <strong>{dojô de código}</strong> <strong>não existe apenas um formato</strong>: escolhemos a dinâmica conforme o objetivo do encontro — passando por todos os formatos clássicos de Coding Dojo e também pelo formato <strong>Agêntico</strong> (com agentes de IA).
         </p>
+
+        <h3>Formatos que praticamos</h3>
+        <div class="wiki-grid-2">
+          <div class="wiki-box">
+            <h4>🔄 Randori (Clássico)</h4>
+            <p>Um computador/tela compartilhada para toda a sala. Duas pessoas se revezam como <strong>Piloto</strong> e <strong>Copiloto</strong> em rodadas de 5–7 min guiadas por TDD e passos curtos.</p>
+          </div>
+          <div class="wiki-box">
+            <h4>🎯 Prepared Kata</h4>
+            <p>Uma pessoa ou dupla prepara o desafio com antecedência e demonstra a construção do código passo a passo, explicando decisões de design, testes e refatoração com perguntas abertas.</p>
+          </div>
+          <div class="wiki-box">
+            <h4>⚡ Kake</h4>
+            <p>Várias duplas trabalham em paralelo em diferentes estações ou linguagens no mesmo desafio, trocando integrantes entre rodadas e comparando soluções ao final.</p>
+          </div>
+          <div class="wiki-box">
+            <h4>🤖 Dojô Agêntico (IA)</h4>
+            <p>Baseado no <a href="https://wonderingsolutions.com/notes/agentic-development-dojo/" target="_blank" rel="noopener noreferrer">Agentic Development Dojo</a>: mantemos ambiente seguro, rotação, passos pequenos e retrospectiva, mas <strong>o agente de IA assume o teclado</strong> — enquanto a dupla decide o que pedir, define testes/restrições, verifica criticamente cada resultado e decide o que fica ou vai fora.</p>
+          </div>
+        </div>
 
         <h3>Os 4 papéis durante a sessão</h3>
         <div class="wiki-grid-2">
@@ -230,9 +257,9 @@
                 <td>~8 a 10 rodadas de 5 ou 7 min. Garanta trocas pontuais, incentive commits curtos a cada 2–3 rodadas e mantenha o clima leve.</td>
               </tr>
               <tr>
-                <td><strong>4. Retrospectiva</strong></td>
+                <td><strong>4. Retrospectiva &amp; Feedback</strong></td>
                 <td>10 min</td>
-                <td>Pergunte a todos: <em>✅ O que funcionou bem?</em>, <em>🔧 O que melhorar?</em> e <em>💡 O que aprendemos?</em>. Anote em <code>RETROSPECTIVA.md</code>.</td>
+                <td>Pergunte a todos: <em>✅ O que funcionou bem?</em>, <em>🔧 O que melhorar?</em> e <em>💡 O que aprendemos?</em>. Compartilhe o formulário de feedback (<a href="https://github.com/dojo-de-codigo/dojo-template/blob/main/templates/FORMULARIO_FEEDBACK.md" target="_blank" rel="noopener noreferrer">modelo ↗</a>) e anote em <code>RETROSPECTIVA.md</code>.</td>
               </tr>
               <tr>
                 <td><strong>5. Fechamento &amp; Push</strong></td>
@@ -286,7 +313,8 @@
 ├── src/                           # Código da solução construída ao vivo
 ├── tests/                         # Testes unitários (TDD)
 ├── templates/
-│   └── FORMULARIO_INSCRICAO.md    # Modelo reutilizável do Google Forms + guia de uso
+│   ├── FORMULARIO_INSCRICAO.md    # Modelo reutilizável do Google Forms de inscrição
+│   └── FORMULARIO_FEEDBACK.md     # Modelo reutilizável do Google Forms de feedback
 ├── README.md                      # Enunciado, exemplos, como rodar e participantes
 ├── RETROSPECTIVA.md               # Registro da retrospectiva final
 ├── CONTRIBUTING.md                # Como contribuir com novas soluções

@@ -26,6 +26,7 @@ export const SITE_CONFIG = Object.freeze({
     template: "https://github.com/dojo-de-codigo/dojo-template",
     youtube: "",
     form: "https://forms.gle/S4WWQpSMgUM35o6h6",
+    feedback: "", // Cole aqui a URL curta do formulário de feedback (forms.gle/...)
     community: "",
   },
 
